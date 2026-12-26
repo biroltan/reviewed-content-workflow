@@ -1,0 +1,18 @@
+name: Manual verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify Python runtime and tests
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests -v
+          python3 demo.py
+      - name: Inspect release files
+        run: python3 scripts/validate_release.py

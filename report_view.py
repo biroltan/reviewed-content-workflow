@@ -1,0 +1,14 @@
+"""Generate a read-only HTML view from actual synthetic demo results."""
+from html import escape
+import json
+from pathlib import Path
+
+def write_report(title, subtitle, metrics, steps, payload):
+    cards=''.join('<div class="card"><strong>'+escape(str(value))+'</strong><span>'+escape(label)+'</span></div>' for label,value in metrics.items())
+    flow=''.join('<li><span>'+str(i)+'</span>'+escape(step)+'</li>' for i,step in enumerate(steps,1))
+    data=escape(json.dumps(payload,indent=2,ensure_ascii=False))
+    html='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'''+escape(title)+'''</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#182b44;font:16px/1.6 system-ui,sans-serif}header{background:#13263f;color:white;padding:36px max(24px,calc((100vw - 1120px)/2))}header small{color:#6ee7c2;letter-spacing:.18em}h1{font-size:34px;line-height:1.2;margin:12px 0}header p{color:#c1cfdf;max-width:850px}main{max-width:1168px;margin:30px auto;padding:0 24px}.badge{background:#23504d;color:#a3ffe3;padding:5px 12px;border-radius:20px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card,section{background:white;border:1px solid #dbe3ed;border-radius:12px;padding:23px}.card strong{display:block;font-size:27px}.card span{display:block;font-size:14px;color:#52637a}.columns{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;margin-top:24px}h2{font-size:19px;margin:0 0 18px}ol{list-style:none;padding:0;margin:0}li{margin:0 0 18px;display:flex;gap:12px;align-items:start}li span{background:#e5f5f0;border-radius:50%;min-width:29px;text-align:center;color:#176d55}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;background:#f5f7fa;padding:16px;border-radius:8px;margin:0}.note{font-size:13px;color:#586981;margin-top:24px}footer{font-size:13px;color:#758398;padding:20px 0}@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}h1{font-size:27px}}
+</style><header><small>BIROL TAN / AUTOMATION LAB</small><h1>'''+escape(title)+'''</h1><p>'''+escape(subtitle)+'''</p><span class="badge">SYNTHETIC DATA · OFFLINE DEMO · v0.1.0</span></header><main><div class="cards">'''+cards+'''</div><div class="columns"><section><h2>Verified demo workflow</h2><ol>'''+flow+'''</ol><p class="note">This view is generated from the executed demonstration. It is a read-only report. Local approval demonstrates a workflow; it does not authenticate a reviewer.</p></section><section><h2>Execution result</h2><pre>'''+data+'''</pre></section></div><footer>Birol Tan · Business automation &amp; integration · No production services connected</footer></main></html>'''
+    target=Path('output/report.html');target.parent.mkdir(exist_ok=True);target.write_text(html,encoding='utf-8')
+    return target
