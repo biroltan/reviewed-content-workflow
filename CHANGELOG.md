@@ -5,4 +5,4 @@
 - Introduce a newly authored offline portfolio demonstration.
 - Add synthetic fixtures, real workflow tests and English documentation.
 - Prepare a manually triggered CI workflow; remote execution remains unverified.
-- Keep license selection and public release pending owner approval.
+- Apply the owner-approved MIT License and prepare the public portfolio release.

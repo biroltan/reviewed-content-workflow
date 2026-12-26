@@ -38,7 +38,7 @@ See [architecture](docs/ARCHITECTURE.md), [installation](docs/INSTALLATION.md), 
 
 ## Verification
 
-The test command exercises real implementation paths with synthetic data and local temporary databases. A local verification record accompanies this release preparation. GitHub CI is a manually triggered workflow; no remote CI run is claimed until it has actually run. There is no production deployment step or production secret.
+The test command exercises real implementation paths with synthetic data and local temporary databases. A local verification record accompanies this release preparation. GitHub CI is a manually triggered [verification workflow](https://github.com/biroltan/reviewed-content-workflow/actions/workflows/ci.yml); inspect the workflow page for its latest result. There is no production deployment step or production secret.
 
 ## Known limitations
 
@@ -53,7 +53,7 @@ Evaluate authenticated multi-user review, deployment hardening and real service 
 
 ## License
 
-No open-source license has been selected. A license will be added only after the owner's explicit decision. This repository should remain private until the publication and license gates are approved.
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Birol Tan. The license covers this newly authored demo; original commercial applications, private data and third-party assets are not included.
 
 ## Author and commercial support
 
